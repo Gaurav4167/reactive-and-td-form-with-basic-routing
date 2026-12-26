@@ -1,0 +1,412 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card">
+                <div class="card-body">
+                    <form [formGroup]="signUpForm">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="name"><b>Name <sup>*</sup> </b></label>
+                                    <input class="form-control" id="name" formControlName="fullName" type="text"
+                                        placeholder="Enter your full name">
+
+                                    <div *ngIf="signUpForm?.get('fullName')?.touched && signUpForm?.get('fullName')?.hasError('required')"
+                                        class="text-danger">
+                                        Full name is required
+                                    </div>
+                                    <div *ngIf="signUpForm?.get('fullName')?.dirty && signUpForm?.get('fullName')?.hasError('minlength')"
+                                        class="text-danger">
+                                        Name must be more than 5 characters
+                                    </div>
+                                    <div *ngIf="signUpForm?.get('fullName')?.dirty && signUpForm?.get('fullName')?.hasError('maxlength')"
+                                        class="text-danger">
+                                        Fullname must be less than 15 characters
+                                    </div>
+                                    <div *ngIf="signUpForm?.get('fullName')?.dirty && signUpForm?.get('fullName')?.hasError('pattern')"
+                                        class="text-danger">
+                                        Please enter valid user name
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="contact"><b>Contact <sup>*</sup></b></label>
+                                    <input class="form-control" formControlName="contact" id="contact" type="text"
+                                        placeholder="9988787890">
+
+                                    <div *ngIf="signUpForm?.get('contact')?.touched && signUpForm?.get('contact')?.hasError('required')"
+                                        class="text-danger">
+                                        Please enter your contact
+                                    </div>
+
+                                    <div *ngIf="signUpForm?.get('contact')?.dirty && signUpForm?.get('contact')?.hasError('pattern')"
+                                        class="text-danger">
+                                        Please enter valid contact number
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="email"><b>Email <sup>*</sup></b></label>
+                                    <input class="form-control" formControlName="email" id="email" type="text">
+
+
+                                    <div *ngIf="signUpForm?.get('email')?.touched && signUpForm?.get('email')?.hasError('required')"
+                                        class="text-danger">
+                                        Please enter your email Id
+                                    </div>
+
+                                    <div *ngIf="signUpForm?.get('email')?.dirty && signUpForm?.get('email')?.hasError('pattern')"
+                                        class="text-danger">
+                                        Please enter valid email Id
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="dob"><b>Dob <sup>*</sup></b></label>
+                                    <input class="form-control" formControlName="dob" id="dob" type="date">
+
+                                    <div *ngIf="signUpForm?.get('dob')?.touched && signUpForm?.get('dob')?.hasError('required')"
+                                        class="text-danger">
+                                        Please select your dob
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="category"><b>Category <sup>*</sup> </b></label>
+                                    <select formControlName="category" class="form-control" id="category">
+                                        <option [value]="null">Select Category </option>
+                                        <option [value]="cat" *ngFor="let cat of categories">{{cat}}</option>
+                                    </select>
+
+                                    <div *ngIf="signUpForm?.get('category')?.touched && signUpForm?.get('category')?.hasError('required')"
+                                        class="text-danger">
+                                        Please select category
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <h3><b>Address </b></h3>
+                            </div>
+
+                            <div class="col-md-6" formGroupName="address">
+                                <div class="row" formGroupName="current">
+
+                                    <div class="col-md-12">
+                                        <h4><b>Current Address </b></h4>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="cur-street"><b>Street/Area <sup>*</sup></b></label>
+                                            <input formControlName="street" class="form-control" id="cur-street"
+                                                type="text">
+
+                                            <div *ngIf="signUpForm?.get('address.current.street')?.touched && signUpForm?.get('address.current.street')?.hasError('required')"
+                                                class="text-danger">
+                                                Please provide your current address/area/streat
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="cur-city"><b>City <sup>*</sup></b></label>
+                                            <select formControlName="city" class="form-control" id="cur-city">
+                                                <option [value]="null">Select City </option>
+                                                <option [value]="city" *ngFor="let city of cities">{{city}}</option>
+                                            </select>
+
+                                            <div *ngIf="signUpForm?.get('address.current.city')?.touched && signUpForm?.get('address.current.city')?.hasError('required')"
+                                                class="text-danger">
+                                                Please select your city
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="cur-pincode"><b>Pincode <sup>*</sup></b></label>
+                                            <input formControlName="pincode" class="form-control" id="cur-pincode"
+                                                type="number">
+
+                                            <div *ngIf="signUpForm?.get('address.current.pincode')?.touched && signUpForm?.get('address.current.pincode')?.hasError('required')"
+                                                class="text-danger">
+                                                Enter your pincode
+                                            </div>
+
+                                            <div *ngIf="signUpForm?.get('address.current.pincode')?.dirty && signUpForm?.get('address.current.pincode')?.hasError('pattern')"
+                                                class="text-danger">
+                                                Please provide valid pincode
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="cur-state"><b>State <sup>*</sup></b></label>
+                                            <select formControlName="state" class="form-control" id="cur-state">
+                                                <option [value]="null">Select State </option>
+                                                <option [ngValue]="state" *ngFor="let state of states">{{state}}
+                                                </option>
+                                            </select>
+
+                                            <div *ngIf="signUpForm?.get('address.current.state')?.touched && signUpForm?.get('address.current.state')?.hasError('required')"
+                                                class="text-danger">
+                                                Select state
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6" formGroupName="address">
+                                <div class="row" formGroupName="permanent">
+                                    <div class="col-md-12">
+                                        <h4><b>Permanent Address </b></h4>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="per-street"><b>Street/Area</b></label>
+                                            <input formControlName="street" class="form-control" id="per-street"
+                                                type="text">
+                                        </div>
+
+                                        <div *ngIf="signUpForm?.get('address.permanent.street')?.touched && signUpForm?.get('address.permanent.street')?.hasError('required')"
+                                            class="text-danger">
+                                            Please provide your permanent address/area/streat
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="per-city"><b>City</b></label>
+                                            <select formControlName="city" class="form-control" id="per-city">
+                                                <option [value]="null">Select City </option>
+                                                <option [value]="city" *ngFor="let city of cities">{{city}}</option>
+                                            </select>
+
+                                            <div *ngIf="signUpForm?.get('address.permanent.city')?.touched && signUpForm?.get('address.permanent.city')?.hasError('required')"
+                                                class="text-danger">
+                                                Please select your city
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="per-pincode"><b>Pincode</b></label>
+                                            <input formControlName="pincode" class="form-control" id="per-pincode"
+                                                type="number">
+
+                                            <div *ngIf="signUpForm?.get('address.permanent.pincode')?.touched && signUpForm?.get('address.permanent.pincode')?.hasError('required')"
+                                                class="text-danger">
+                                                Enter your pincode
+                                            </div>
+
+                                            <div *ngIf="signUpForm?.get('address.permanent.pincode')?.dirty && signUpForm?.get('address.permanent.pincode')?.hasError('pattern')"
+                                                class="text-danger">
+                                                Please provide valid pincode
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="per-state"><b>State</b></label>
+                                            <select formControlName="state" class="form-control" id="per-state">
+                                                <option [value]="null">Select State </option>
+                                                <option [ngValue]="state" *ngFor="let state of states">{{state}}
+                                                </option>
+                                            </select>
+
+                                            <div *ngIf="signUpForm?.get('address.permanent.state')?.touched && signUpForm?.get('address.permanent.state')?.hasError('required')"
+                                                class="text-danger">
+                                                Select state
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label for="isAddressSame">
+                                    <input formControlName="isAddressSame" type="checkbox" name="" id="isAddressSame">
+                                    <b>Same Permanent</b>
+                                </label>
+                            </div>
+
+                            <div class="col-md-12" formArrayName="skills">
+                                <div>
+                                    <strong>Skills</strong>
+                                </div>
+                                <div class="row" *ngFor="let skill of getSkills.controls; let i = index">
+                                    <div class="col-md-10">
+                                        <input class="form-control mb-2" [formControlName]="i" form type="text">
+                                    </div>
+                                    <div class="col-md-2" *ngIf="getSkills.length > 1">
+                                        <button (click)="onRemoveSkill(i)" mat-raised-button
+                                            color="warn">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngIf="signUpForm.get('skills')?.invalid && isValidSkill"
+                                class="col-md-12 text-danger">
+                                Please fill the data first
+                            </div>
+
+                            <div class="col-md-2 mt-2">
+                                <button *ngIf="getSkills.length < 5" (click)="onAddNewSkill()" mat-raised-button
+                                    color="primary"><b>Add Skill</b></button>
+                            </div>
+                            <div class="ml-0 w-100" *ngIf="getSkills.length === 5">
+                                <p class="alert alert-info">You can able to add only 5 skills</p>
+                            </div>
+
+                            <div class="col-md-12 mt-4" formArrayName="dependents">
+                                <div class="w-100" *ngFor="let dependent of getDependents.controls; let i = index ">
+                                    <div class="row" [formGroupName]="i">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="name"><b>Name</b></label>
+                                                <input formControlName="name" id="name" class="form-control"
+                                                    type="text">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="contact"><b>Contact</b></label>
+                                                <input formControlName="contact" id="contact" class="form-control"
+                                                    type="text">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="relation"><b>Relation</b></label>
+                                                <select formControlName="relation" class="form-control" name=""
+                                                    id="relation">
+                                                    <option [value]="null">Select</option>
+                                                    <option [value]="relation" *ngFor="let relation of relationships">
+                                                        {{relation}}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for=""></label> <br>
+                                            <button *ngIf="getDependents.length > 1" (click)="onRemoveDependent(i)"
+                                                style="margin-right: -55px;" mat-raised-button
+                                                color="warn">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="signUpForm.get('dependents')?.invalid && inValidDependent"
+                                class="col-md-12 text-danger">
+                                Please fill the data first
+                            </div>
+                            <div class="col-md-2 w-100">
+                                <button (click)="onAddDependent()" *ngIf="getDependents.length <= 2" mat-raised-button
+                                    color="primary">Add Dependent
+                                </button>
+                            </div>
+
+                            <div class="col-md-10">
+
+                            </div>
+
+                            <div class="ml-0 w-100" *ngIf="getDependents.length === 3">
+                                <p class="alert alert-info">You can able to add only 3 dependents</p>
+                            </div>
+
+                            <div class="col-md-6 mt-3 w-100">
+                                <div class="form-group">
+                                    <label for="password"><b>Password</b></label>
+                                    <input class="form-control pe-5" id="password" formControlName="password"
+                                        [type]="showPassword ? 'text' : 'password'">
+                                    <i (click)="onShowPassword()"
+                                        [class]=" showPassword ?'fa-solid fa-eye pass-icon' : 'fa-solid fa-eye-slash pass-icon' "></i>
+
+                                    <div *ngIf="showPasswordValidation" style="font-size: 12px;">
+                                        <div [ngClass]="{
+                                            'text-success' : capitalCharacter,
+                                            'text-danger' : !capitalCharacter
+                                        }">
+                                         <i class="fa-solid" [ngClass]="{
+                                            'fa-xmark' : !capitalCharacter,
+                                            'fa-check' : capitalCharacter
+                                        }"></i> at least one capital letter 
+                                        </div>
+
+                                        <div
+                                         [ngClass]="{
+                                            'text-success' : smallCharacter,
+                                            'text-danger' : !smallCharacter
+                                        }">
+                                        <i class="fa-solid"  [ngClass]="{
+                                            'fa-xmark' : !smallCharacter,
+                                            'fa-check' : smallCharacter
+                                        }"></i> at least one small letter</div>
+                                        
+                                        <div 
+                                         [ngClass]="{
+                                            'text-success' : specialCharacter,
+                                            'text-danger' : !specialCharacter
+                                        }"
+                                        ><i class="fa-solid "  [ngClass]="{
+                                            'fa-xmark' : !specialCharacter,
+                                            'fa-check' : specialCharacter
+                                        }"></i> at least one special character</div>
+                                        <div 
+                                         [ngClass]="{
+                                            'text-success' : numberChracter,
+                                            'text-danger' : !numberChracter
+                                        }"
+                                        ><i class="fa-solid "  [ngClass]="{
+                                            'fa-xmark' : !numberChracter,
+                                            'fa-check' : numberChracter
+                                        }"></i> at least one number</div>
+                                    </div>
+
+                                    <div *ngIf="signUpForm?.get('password')?.touched && signUpForm?.get('password')?.hasError('required')"
+                                        class="text-danger">
+                                        Create a password
+                                    </div>
+
+                                    <div *ngIf="signUpForm?.get('password')?.dirty && signUpForm?.get('password')?.hasError('pattern')"
+                                        class="text-danger">
+                                        Please enter valid password
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mt-3">
+                                <div class="form-group">
+                                    <label for="confirmPassword"><b>Confirm Password</b></label>
+                                    <input class="form-control" id="confirmPassword" formControlName="confirmPassWord"
+                                        [type]="showConfirmPassword ? 'text': 'password' ">
+                                    <i (click)="onShowConfirmPassword()"
+                                        [class]="showConfirmPassword ? 'fa-solid fa-eye pass-icon' : 'fa-solid fa-eye-slash pass-icon'"></i>
+
+                                    <div class="text-danger" *ngIf="!bothPassSame"> {{passNotMatch}} </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

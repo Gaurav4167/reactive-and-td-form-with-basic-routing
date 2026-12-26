@@ -1,0 +1,85 @@
+<!-- <p>temlate-driven works!</p> -->
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-body">
+                    <form #tdForm="ngForm">
+                        <div class="form-group">
+                            <label for=""><b>UserName</b></label>
+                            <input required minlength="4" maxlength="15" pattern="^[a-zA-Z ]+$" name="username" ngModel #userName="ngModel" class="form-control mb-3" type="text">
+
+                            <div *ngIf="userName.touched && userName.hasError('required') " class="text-danger">
+                                <strong>
+                                    Username is required
+                                </strong>
+                            </div>
+                            <div *ngIf="userName.dirty && userName.hasError('minlength') " class="text-danger">
+                                <strong>
+                                    Username must be more than 4 characters
+                                </strong>
+                            </div>
+                            <div *ngIf="userName.dirty && userName.hasError('maxlength') " class="text-danger">
+                                <strong>
+                                    Username must be less than 15 characters
+                                </strong>
+                            </div>
+                            <div *ngIf="userName.dirty && userName.hasError('pattern') " class="text-danger">
+                                <strong>
+                                    Please provide correct userame format
+                                </strong>
+                            </div>
+                            
+                        </div>
+                        <div class="form-group">
+                            <label for=""><b>Contact </b></label>
+                            <input required pattern="^[0-9]{10}$" name="contact" ngModel #contact="ngModel" class="form-control mb-3" type="text">
+                            
+                            <div *ngIf="contact.touched && contact.hasError('required') " class="text-danger">
+                                <strong>
+                                    Contact is required
+                                </strong>
+                            </div>
+                            <!-- <div *ngIf="contact.dirty && contact.hasError('minlength') " class="text-danger">
+                                <strong>
+                                    contact must be more than 4 characters
+                                </strong>
+                            </div>
+                            <div *ngIf="contact.dirty && contact.hasError('maxlength') " class="text-danger">
+                                <strong>
+                                    contact must be less than 15 characters
+                                </strong>
+                            </div> -->
+                            <div *ngIf="contact.dirty && contact.hasError('pattern') " class="text-danger">
+                                <strong>
+                                    Please provide correct userame format and it must be 10 digits
+                                </strong>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for=""><b>Email</b></label>
+                            <input required pattern="^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-zA-Z]{2,}$" name="email" ngModel #email="ngModel" class="form-control mb-3" type="text">
+                            
+                            <div *ngIf="email.touched && email.hasError('required') " class="text-danger">
+                                <strong>
+                                    Email is required
+                                </strong>
+                            </div>
+                         
+                            <div *ngIf="email.dirty && email.hasError('pattern') " class="text-danger">
+                                <strong>
+                                    Please provide correct email format
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div>
+                            <button mat-raised-button color="primary">SignUp</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
